@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-106-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic1062",
+  "ontologySha256": "3e337aee78711ccb4a1a700aff30c925784369ef56e54e9074c7fff50010d6b9",
+  "ontologyMetadataSha256": "e0374ffb18167e82c574740f150c10c2364aada1e3da4c892b03f09062240366",
+  "sdkTreeSha256": "9cebceaf738120804125142ab0b4ff0ad0837fcdd2892b098e3ee129b2964471",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "aa4f78397d4d8aee4c71106eef5158c32d923f652d8dae76af6b447b9ce18c4e"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "c8752dfdf7b78da5cf782e42cd66a2600d03e17a2418f0b07355394e58357ebd"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "297ea2d8b9f908070375fb1664850e7369f23dba8efbd04dcefb7996c4f374c9"
+    },
+    {
+      "path": "sdk/ontology/actions/advanceProductionPhase.ts",
+      "sha256": "99dcd0ea9bfd33d05fbaa2f0569d8b7c6665b97a11f2680be1e07e855f340785"
+    },
+    {
+      "path": "sdk/ontology/actions/escalateFoodSafetyConcern.ts",
+      "sha256": "4f86f9851fd58cd46d75c44901ac3bc77b12015da86cf63dd9587a3250960a46"
+    },
+    {
+      "path": "sdk/ontology/actions/logRawMaterialIntake.ts",
+      "sha256": "6fc662405c456a444d746b935043d569692bccf07bc477d594bc2ddc7d7c7746"
+    },
+    {
+      "path": "sdk/ontology/actions/recordInspectionResult.ts",
+      "sha256": "ec7cf285d7017b6d6f0ef79dee9fbebb5c84a4edab30026c4490bb51cacd3ec6"
+    },
+    {
+      "path": "sdk/ontology/actions/scheduleEquipmentMaintenance.ts",
+      "sha256": "bf7cc907f64d0ce47d0e4aa4b3e85a9fa7a1a14dbdfe972cc79b72d22350af8d"
+    },
+    {
+      "path": "sdk/ontology/actions/sealAuditLedgerEntry.ts",
+      "sha256": "a56942c33b4ac33f581154eb7bfdcba9b81521ebbfb38c82e17eae06afe44082"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "3b4deb122ce606a149f66c8170a14f9c3e65d15532048d309ec50849ac7a7f9a"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "11d4e74e36667a3bbecca20eeb959f678c40070514e87d17d934fb5a47763ac8"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "00d9532f2762de59032d60fa550c3aae4078b77e0939d8c754e4d19bdc948bc2"
+    },
+    {
+      "path": "sdk/ontology/objects/EquipmentMaintenanceRecord.ts",
+      "sha256": "20d6cb23bcd6fe5b2b61e7d68be70b0b9f64a2510b8f0f43c10744833da1e5c7"
+    },
+    {
+      "path": "sdk/ontology/objects/FinishedProductLogistics.ts",
+      "sha256": "a317fe9afb8882cc31b7f2dba9835ebb2cceb6a92fe984433aeae6dbaf3bbc0f"
+    },
+    {
+      "path": "sdk/ontology/objects/FoodSafetyConcern.ts",
+      "sha256": "d5a5797e8965494508dfb9c683eefb9366ce3b4fc5c1949b0ab7e282dff3be49"
+    },
+    {
+      "path": "sdk/ontology/objects/InspectionResult.ts",
+      "sha256": "e9fa9c111e34becda56ad93e54a4cbf351b6877d85236cec19c98113118ae334"
+    },
+    {
+      "path": "sdk/ontology/objects/ProductionBatch.ts",
+      "sha256": "d162cddec9ae6d56e8a53083c569e1ee0944f12ad12b14f364b0ac2120974aaf"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
