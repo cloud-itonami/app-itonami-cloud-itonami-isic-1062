@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-1062
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.starchesstarchproductscoordination.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-1062")
+  (:iri-base "https://itonami.cloud/ns/starches-starch-products-coordination#")
+
+  (class :starches-starch-products-coordination/ProductionBatch
+    (:extends [:kotoba/Resource])
+    (:implements [:starches-starch-products-coordination/DomainGovernedArtifact])
+    (:primary-key :starches-starch-products-coordination/batchId)
+    (:required [:starches-starch-products-coordination/batchId :starches-starch-products-coordination/rawMaterialType :starches-starch-products-coordination/intakeTimestamp :starches-starch-products-coordination/targetOutputMassKg :starches-starch-products-coordination/currentPhase :starches-starch-products-coordination/isCompliant :starches-starch-products-coordination/maintenanceId])
+    (:invariant "A ProductionBatch must transition through phases in strict order: steeping → extraction → refining → drying → inspection. No phase may be sk")
+    (:meaning "governor-enforced state machine"))
+
+  (class :starches-starch-products-coordination/EquipmentMaintenanceRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:starches-starch-products-coordination/DomainGovernedArtifact])
+    (:primary-key :starches-starch-products-coordination/maintenanceId)
+    (:required [:starches-starch-products-coordination/maintenanceId :starches-starch-products-coordination/equipmentType :starches-starch-products-coordination/scheduledDate :starches-starch-products-coordination/completedDate :starches-starch-products-coordination/isOverdue :starches-starch-products-coordination/technicianId])
+    (:invariant "Sulfite residue must remain below 10 ppm, microbial load below 100 CFU/g, and purity above 99.5%. Any measurement exceeding these thresholds")
+    (:meaning "compliance boundary"))
+
+  (class :starches-starch-products-coordination/FoodSafetyConcern
+    (:extends [:kotoba/Resource])
+    (:implements [:starches-starch-products-coordination/DomainGovernedArtifact])
+    (:primary-key :starches-starch-products-coordination/concernId)
+    (:required [:starches-starch-products-coordination/concernId :starches-starch-products-coordination/concernType :starches-starch-products-coordination/severityLevel :starches-starch-products-coordination/detectedTimestamp :starches-starch-products-coordination/resolvedTimestamp :starches-starch-products-coordination/isResolved :starches-starch-products-coordination/batchId])
+    (:invariant "No ProductionBatch may enter the extraction phase if any associated EquipmentMaintenanceRecord for the required equipment (centrifuge, hydro")
+    (:meaning "operational readiness gate"))
+
+  (class :starches-starch-products-coordination/InspectionResult
+    (:extends [:kotoba/Resource])
+    (:implements [:starches-starch-products-coordination/DomainGovernedArtifact])
+    (:primary-key :starches-starch-products-coordination/inspectionId)
+    (:required [:starches-starch-products-coordination/inspectionId :starches-starch-products-coordination/moisturePercent :starches-starch-products-coordination/purityPercent :starches-starch-products-coordination/sulfiteResiduePpm :starches-starch-products-coordination/microbialLoadCfu :starches-starch-products-coordination/granulationGrade :starches-starch-products-coordination/inspectionTimestamp :starches-starch-products-coordination/batchId])
+    (:invariant "A FinishedProductLogistics record cannot be dispatched unless allergenLabelVerified is true. Verification requires cross-referencing the Ins")
+    (:meaning "regulatory labeling gate"))
+
+  (class :starches-starch-products-coordination/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:starches-starch-products-coordination/DomainGovernedArtifact])
+    (:primary-key :starches-starch-products-coordination/ledgerEntryId)
+    (:required [:starches-starch-products-coordination/ledgerEntryId :starches-starch-products-coordination/eventType :starches-starch-products-coordination/actorId :starches-starch-products-coordination/eventTimestamp :starches-starch-products-coordination/payloadHash :starches-starch-products-coordination/isImmutable :starches-starch-products-coordination/batchId])
+    (:invariant "Once an AuditLedgerEntry is sealed (isImmutable = true), its payloadHash must match the stored hash. Any mismatch triggers an automatic esca")
+    (:meaning "tamper-evident record"))
+
+  (class :starches-starch-products-coordination/FinishedProductLogistics
+    (:extends [:kotoba/Resource])
+    (:implements [:starches-starch-products-coordination/DomainGovernedArtifact])
+    (:primary-key :starches-starch-products-coordination/logisticsId)
+    (:required [:starches-starch-products-coordination/logisticsId :starches-starch-products-coordination/productGrade :starches-starch-products-coordination/allergenLabelVerified :starches-starch-products-coordination/dispatchTimestamp :starches-starch-products-coordination/shipmentMassKg :starches-starch-products-coordination/destinationRegion :starches-starch-products-coordination/batchId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Logistics record for a finished starch product batch including allergen labeling, packaging, and dispatch tracking."))
+
+  (relation :starches-starch-products-coordination/batchHasInspection
+    (:from :starches-starch-products-coordination/ProductionBatch)
+    (:to :starches-starch-products-coordination/InspectionResult)
+    (:foreign-key :starches-starch-products-coordination/batchId))
+
+  (relation :starches-starch-products-coordination/batchTriggersConcern
+    (:from :starches-starch-products-coordination/ProductionBatch)
+    (:to :starches-starch-products-coordination/FoodSafetyConcern)
+    (:foreign-key :starches-starch-products-coordination/batchId))
+
+  (relation :starches-starch-products-coordination/equipmentSupportsBatch
+    (:from :starches-starch-products-coordination/EquipmentMaintenanceRecord)
+    (:to :starches-starch-products-coordination/ProductionBatch)
+    (:foreign-key :starches-starch-products-coordination/maintenanceId))
+
+  (relation :starches-starch-products-coordination/batchGeneratesLedgerEntry
+    (:from :starches-starch-products-coordination/ProductionBatch)
+    (:to :starches-starch-products-coordination/AuditLedgerEntry)
+    (:foreign-key :starches-starch-products-coordination/batchId))
+
+  (relation :starches-starch-products-coordination/batchDispatchesLogistics
+    (:from :starches-starch-products-coordination/ProductionBatch)
+    (:to :starches-starch-products-coordination/FinishedProductLogistics)
+    (:foreign-key :starches-starch-products-coordination/batchId))
+
+  (action :starches-starch-products-coordination/log-raw-material-intake
+    (:target :starches-starch-products-coordination/ProductionBatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new production batch record when raw material (corn, potato, cassava, or wheat) is received at the plant and initiates the steeping phase."))
+
+  (action :starches-starch-products-coordination/advance-production-phase
+    (:target :starches-starch-products-coordination/ProductionBatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions a production batch to the next phase (steeping → extraction → refining → drying → inspection) with Governor validation of phase-transition rules."))
+
+  (action :starches-starch-products-coordination/escalate-food-safety-concern
+    (:target :starches-starch-products-coordination/FoodSafetyConcern)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates and escalates a food-safety concern (sulfite-residue contamination, microbial load exceedance, or allergen labeling discrepancy) to licensed staff and regulators."))
+
+  (action :starches-starch-products-coordination/schedule-equipment-maintenance
+    (:target :starches-starch-products-coordination/EquipmentMaintenanceRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a maintenance schedule entry for plant equipment (steeping tanks, centrifuges, hydrocyclones, dryers, magnets) with overdue detection."))
+
+  (action :starches-starch-products-coordination/record-inspection-result
+    (:target :starches-starch-products-coordination/InspectionResult)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Logs quality inspection metrics (moisture, purity, sulfite-residue, microbial-load, granulation) for a production batch and triggers compliance evaluation."))
+
+  (action :starches-starch-products-coordination/seal-audit-ledger-entry
+    (:target :starches-starch-products-coordination/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Seals an audit ledger entry with a cryptographic hash to ensure immutability and tamper detection in the append-only ledger."))
+
+)
