@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProductionBatch } from './ProductionBatch.js';
+import type { Isic1062ConceptNode } from './Isic1062ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,45 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace FoodSafetyConcern {
+export namespace Isic1062CrosswalkEdge {
   export type PropertyKeys =
-    | 'batchId'
-    | 'concernId'
-    | 'concernType'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'detectedTimestamp'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isResolved'
-    | 'resolvedTimestamp'
-    | 'severityLevel'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sourceBatch: $SingleLinkAccessor<ProductionBatch>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic1062ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BatchId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly batchId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ConcernId'
+     *   display name: 'ConceptNodeId'
      */
-    readonly concernId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'ConcernType'
-     */
-    readonly concernType: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,9 +58,9 @@ export namespace FoodSafetyConcern {
     /**
      *   property status: active
      *
-     *   display name: 'DetectedTimestamp'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly detectedTimestamp: $PropType['timestamp'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -87,21 +82,33 @@ export namespace FoodSafetyConcern {
     /**
      *   property status: active
      *
-     *   display name: 'IsResolved'
+     *   display name: 'MappingRelation'
      */
-    readonly isResolved: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ResolvedTimestamp'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly resolvedTimestamp: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SeverityLevel'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly severityLevel: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +124,35 @@ export namespace FoodSafetyConcern {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<FoodSafetyConcern, FoodSafetyConcern.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic1062CrosswalkEdge, Isic1062CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FoodSafetyConcern.Props = keyof FoodSafetyConcern.Props,
-  > = $Osdk.Instance<FoodSafetyConcern, OPTIONS, K>;
+    K extends keyof Isic1062CrosswalkEdge.Props = keyof Isic1062CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic1062CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FoodSafetyConcern.Props = keyof FoodSafetyConcern.Props,
+    K extends keyof Isic1062CrosswalkEdge.Props = keyof Isic1062CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface FoodSafetyConcern extends $ObjectTypeDefinition {
+export interface Isic1062CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'FoodSafetyConcern';
-  primaryKeyApiName: 'concernId';
+  apiName: 'Isic1062CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: FoodSafetyConcern.ObjectSet;
-    props: FoodSafetyConcern.Props;
-    linksType: FoodSafetyConcern.Links;
-    strictProps: FoodSafetyConcern.StrictProps;
-    requiredProps: 'concernId';
-    apiName: 'FoodSafetyConcern';
-    description: 'An escalated food-safety concern such as sulfite-residue contamination, microbial load exceedance, or allergen labeling discrepancy.';
-    displayName: 'Food Safety Concern';
+    objectSet: Isic1062CrosswalkEdge.ObjectSet;
+    props: Isic1062CrosswalkEdge.Props;
+    linksType: Isic1062CrosswalkEdge.Links;
+    strictProps: Isic1062CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic1062CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-1062 concepts to external registries.';
+    displayName: 'ISIC-1062 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,36 +160,30 @@ export interface FoodSafetyConcern extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceBatch: $ObjectMetadata.Link<ProductionBatch, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic1062ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'concernId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BatchId'
+       *   display name: 'CanonicalTargetId'
        */
-      batchId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ConcernId'
+       *   display name: 'ConceptNodeId'
        */
-      concernId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ConcernType'
-       */
-      concernType: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,9 +193,9 @@ export interface FoodSafetyConcern extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DetectedTimestamp'
+       *   display name: 'CrosswalkEdgeId'
        */
-      detectedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,21 +217,33 @@ export interface FoodSafetyConcern extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsResolved'
+       *   display name: 'MappingRelation'
        */
-      isResolved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ResolvedTimestamp'
+       *   display name: 'OntologyVerificationState'
        */
-      resolvedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SeverityLevel'
+       *   display name: 'RepositoryAnchorId'
        */
-      severityLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +257,21 @@ export interface FoodSafetyConcern extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.FoodSafetyConcern';
+    rid: 'ri.Isic1062CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'concernId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const FoodSafetyConcern = {
+export const Isic1062CrosswalkEdge = {
   type: 'object',
-  apiName: 'FoodSafetyConcern',
+  apiName: 'Isic1062CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'concernId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.FoodSafetyConcern',
+    rid: 'ri.Isic1062CrosswalkEdge',
   },
-} satisfies FoodSafetyConcern & { internalDoNotUseMetadata: { rid: string } } as FoodSafetyConcern;
+} satisfies Isic1062CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic1062CrosswalkEdge;
