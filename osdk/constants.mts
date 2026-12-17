@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-1062" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-106-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.starchesstarchproductscoordination" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic1062" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic1062" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Starches & Starch Products Coordination Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for autonomous, compliant coordination of starches-and-starch-products manufacturing plant operations across ISIC Rev. 5 1062, covering raw-material intake through finished-product logistics" as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/starches-starch-products-coordination-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-1062 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-1062: cloud-itonami-isic-1062: Starches and Starch Products Coordination Actor" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic1062ToRepositoryAnchor",
+    "fromObject": "Isic1062SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic1062ToCanonicalParent",
+    "fromObject": "Isic1062SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 8 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-1062-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,37 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "ProductionBatch": "batchId",
-  "EquipmentMaintenanceRecord": "maintenanceId",
-  "FoodSafetyConcern": "concernId",
-  "InspectionResult": "inspectionId",
-  "AuditLedgerEntry": "ledgerEntryId",
-  "FinishedProductLogistics": "logisticsId"
+  "Isic1062SchemeEntry": "schemeEntryId",
+  "Isic1062ConceptNode": "conceptNodeId",
+  "Isic1062CrosswalkEdge": "crosswalkEdgeId",
+  "Isic1062Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "log-raw-material-intake": {
-    "objectType": "ProductionBatch",
-    "primaryKey": "batchId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic1062SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "advance-production-phase": {
-    "objectType": "ProductionBatch",
-    "primaryKey": "batchId"
+  "register-concept-node": {
+    "objectType": "Isic1062ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "escalate-food-safety-concern": {
-    "objectType": "FoodSafetyConcern",
-    "primaryKey": "concernId"
-  },
-  "schedule-equipment-maintenance": {
-    "objectType": "EquipmentMaintenanceRecord",
-    "primaryKey": "maintenanceId"
-  },
-  "record-inspection-result": {
-    "objectType": "InspectionResult",
-    "primaryKey": "inspectionId"
-  },
-  "seal-audit-ledger-entry": {
-    "objectType": "AuditLedgerEntry",
-    "primaryKey": "ledgerEntryId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic1062CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
